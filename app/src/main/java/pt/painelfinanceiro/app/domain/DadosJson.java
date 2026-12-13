@@ -11,17 +11,34 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/**
- * Cópia de segurança em JSON. O formato é o mesmo da versão web da app, por isso os ficheiros
- * exportados de uma servem na outra.
+import pt.painelfinanceiro.app.R;
+
+/*
+ * DadosJson.java
+ *
+ * A CÓPIA DE SEGURANÇA em JSON (exportar e importar no ecrã Dados), com a biblioteca Gson da Google
+ * (declarada no app/build.gradle). O professor leu JSON com org.json (JSONObject, JSONArray) na aula do
+ * async; a Gson faz o mesmo (JsonObject, JsonArray) e também escreve JSON com indentação.
+ *
+ * O formato é o mesmo da versão web do projeto: um ficheiro exportado de uma serve na outra.
+ *
+ * Ao IMPORTAR, nada se confia: verifica-se a versão do formato, que as chaves dos meses são "AAAA-MM",
+ * que as datas são válidas, que os números são números... Se algo falhar, lança RegraException com a
+ * mensagem certa e os dados atuais ficam como estavam.
  */
 public final class DadosJson {
+    // expressão regular para as chaves dos meses: 4 algarismos, hífen, 2 algarismos ("2026-12")
     private static final Pattern CHAVE_MES = Pattern.compile("\\d{4}-\\d{2}");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().serializeNulls().create();
 
+    /** Classe só de métodos estáticos: não se cria. */
     private DadosJson() {
-    }
+    }//DadosJson
 
+    /**
+     * Converte todos os dados num texto JSON (com indentação) para a cópia de segurança.
+     * Os nomes dos campos são os da versão web da app, para os ficheiros serem trocáveis.
+     */
     public static String paraJson(Dados d) {
         JsonObject o = new JsonObject();
         o.addProperty("versao", Dados.VERSAO);
@@ -49,12 +66,13 @@ public final class DadosJson {
             Dados.Mes m = e.getValue();
             JsonObject j = new JsonObject();
             j.addProperty("receita", m.receita());
-            if (m.jaInvestido()) {
+            if (m.algumInvestido()) {
                 j.addProperty("investido", m.investido());
-                JsonObject ap = new JsonObject();
-                if (m.aportes() != null) for (Map.Entry<String, Double> a : m.aportes().entrySet()) ap.addProperty(a.getKey(), a.getValue());
-                j.add("aportes", ap);
+                j.add("aportes", mapa(m.aportes()));
                 j.addProperty("somado", m.somado());
+                // Campo novo (a versão web ignora-o): o plano fixado quando marcou o primeiro tipo.
+                if (m.previsto() != null) j.add("previsto", mapa(m.previsto()));
+                if (m.quotas() != null) j.add("quotas", mapa(m.quotas()));
             }
             j.addProperty("atualizadoEm", m.atualizadoEm());
             meses.add(e.getKey(), j);
@@ -74,30 +92,47 @@ public final class DadosJson {
             j.addProperty("levantamentos", r.levantamentos());
             j.addProperty("atualizadoEm", r.atualizadoEm());
             j.addProperty("investido", r.investido());
+            // Campo novo (a versão web ignora-o): renda fixa e tipos criados pelo utilizador.
+            if (!r.outros().isEmpty()) j.add("outros", mapa(r.outros()));
             regs.add(j);
         }
         o.add("registos", regs);
         return GSON.toJson(o);
-    }
+    }//paraJson
+
+    /** Um mapa de valores como objeto JSON (vazio se for null). */
+    private static JsonObject mapa(Map<String, Double> m) {
+        JsonObject o = new JsonObject();
+        if (m != null) for (Map.Entry<String, Double> e : m.entrySet()) o.addProperty(e.getKey(), e.getValue());
+        return o;
+    }//mapa
+
+    /** Lê um objeto JSON de valores (tipo de ativo → euros), ou null se faltar. */
+    private static Map<String, Double> lerMapa(JsonObject j, String chave) {
+        if (!j.has(chave) || !j.get(chave).isJsonObject()) return null;
+        Map<String, Double> m = new LinkedHashMap<>();
+        for (Map.Entry<String, JsonElement> e : j.getAsJsonObject(chave).entrySet()) m.put(e.getKey(), e.getValue().getAsDouble());
+        return m;
+    }//lerMapa
 
     /** Lê e valida uma cópia de segurança; preenche o que faltar. */
     public static Dados deJson(String texto) {
         JsonObject o;
         try {
             JsonElement el = com.google.gson.JsonParser.parseString(texto);
-            if (!el.isJsonObject()) throw new RegraException("Ficheiro inválido: não é uma cópia de segurança do Painel Financeiro.");
+            if (!el.isJsonObject()) throw new RegraException(R.string.erro_ficheiro_nao_copia);
             o = el.getAsJsonObject();
         } catch (JsonParseException e) {
-            throw new RegraException("Ficheiro inválido: não é um ficheiro .json legível.");
+            throw new RegraException(R.string.erro_ficheiro_ilegivel);
         }
         try {
             return converter(o);
         } catch (RegraException e) {
             throw e;
         } catch (RuntimeException e) {
-            throw new RegraException("Ficheiro inválido: o conteúdo não tem o formato esperado.");
+            throw new RegraException(R.string.erro_ficheiro_formato);
         }
-    }
+    }//deJson
 
     /** Lê um ficheiro de parâmetros do protocolo (um objeto JSON). */
     public static JsonObject objeto(String texto) {
@@ -107,18 +142,22 @@ public final class DadosJson {
         } catch (JsonParseException ignorado) {
             // cai na mensagem abaixo
         }
-        throw new RegraException("Ficheiro inválido: não é um ficheiro .json legível.");
-    }
+        throw new RegraException(R.string.erro_ficheiro_ilegivel);
+    }//objeto
 
+    /**
+     * Valida a estrutura do JSON (versão, meses, registos, chaves e datas) e constrói os dados.
+     * Qualquer erro de conteúdo vira uma {@link RegraException} com mensagem para o utilizador.
+     */
     private static Dados converter(JsonObject o) {
         if (!o.has("versao") || !o.get("versao").isJsonPrimitive() || !o.get("versao").getAsJsonPrimitive().isNumber()) {
-            throw new RegraException("Ficheiro inválido: não é uma cópia de segurança do Painel Financeiro.");
+            throw new RegraException(R.string.erro_ficheiro_nao_copia);
         }
         if (o.get("versao").getAsInt() > Dados.VERSAO) {
-            throw new RegraException("Ficheiro inválido ou de uma versão mais recente da app. Atualize a app e tente de novo.");
+            throw new RegraException(R.string.erro_ficheiro_versao);
         }
-        if (!o.has("meses") || !o.get("meses").isJsonObject()) throw new RegraException("Ficheiro inválido: faltam os meses.");
-        if (!o.has("registos") || !o.get("registos").isJsonArray()) throw new RegraException("Ficheiro inválido: faltam os registos.");
+        if (!o.has("meses") || !o.get("meses").isJsonObject()) throw new RegraException(R.string.erro_ficheiro_sem_meses);
+        if (!o.has("registos") || !o.get("registos").isJsonArray()) throw new RegraException(R.string.erro_ficheiro_sem_registos);
 
         Dados d = Dados.vazios("1970-01-01T00:00:00.000Z");
 
@@ -145,42 +184,44 @@ public final class DadosJson {
 
         for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("meses").entrySet()) {
             if (!CHAVE_MES.matcher(e.getKey()).matches() || !e.getValue().isJsonObject()) {
-                throw new RegraException("Ficheiro inválido: mês \"" + e.getKey() + "\".");
+                throw new RegraException(R.string.erro_ficheiro_mes, e.getKey());
             }
             JsonObject j = e.getValue().getAsJsonObject();
             Double investido = numeroOuNulo(j, "investido");
-            Map<String, Double> aportes = null;
-            if (investido != null && j.has("aportes") && j.get("aportes").isJsonObject()) {
-                aportes = new LinkedHashMap<>();
-                for (Map.Entry<String, JsonElement> a : j.getAsJsonObject("aportes").entrySet()) aportes.put(a.getKey(), a.getValue().getAsDouble());
-            }
+            Map<String, Double> aportes = investido == null ? null : lerMapa(j, "aportes");
+            Map<String, Double> previsto = investido == null ? null : lerMapa(j, "previsto");
+            Map<String, Double> quotas = investido == null ? null : lerMapa(j, "quotas");
             double receita = numeroOuNulo(j, "receita") != null ? numeroOuNulo(j, "receita") : 0.0;
             boolean somado = j.has("somado") && j.get("somado").isJsonPrimitive() && j.get("somado").getAsBoolean();
-            d.meses.put(e.getKey(), new Dados.Mes(receita, investido, aportes, somado, texto(j, "atualizadoEm", "")));
+            d.meses.put(e.getKey(), new Dados.Mes(receita, investido, aportes, somado, texto(j, "atualizadoEm", ""), previsto, quotas));
         }
 
         for (JsonElement el : o.getAsJsonArray("registos")) {
             JsonObject j = el.getAsJsonObject();
             String data = texto(j, "data", "");
-            if (!Pattern.matches("\\d{4}-\\d{2}-\\d{2}", data)) throw new RegraException("Ficheiro inválido: data de registo \"" + data + "\".");
+            if (!Pattern.matches("\\d{4}-\\d{2}-\\d{2}", data)) throw new RegraException(R.string.erro_ficheiro_data, data);
             d.registos.add(new Dados.Registo(data, texto(j, "tipo", "aniversario"),
                     num(j, "etfs"), num(j, "acoes"), num(j, "terras"), num(j, "cripto"),
-                    num(j, "aportes"), num(j, "levantamentos"), texto(j, "atualizadoEm", ""), numeroOuNulo(j, "investido")));
+                    num(j, "aportes"), num(j, "levantamentos"), texto(j, "atualizadoEm", ""), numeroOuNulo(j, "investido"),
+                    lerMapa(j, "outros")));
         }
         d.registos.sort((a, b) -> a.data().compareTo(b.data()));
         return d;
-    }
+    }//converter
 
+    /** Lê um campo de texto, ou devolve o valor por omissão se faltar. */
     private static String texto(JsonObject j, String chave, String omissao) {
         return j.has(chave) && j.get(chave).isJsonPrimitive() ? j.get(chave).getAsString() : omissao;
-    }
+    }//texto
 
+    /** Lê um campo numérico, ou null se faltar. */
     private static Double numeroOuNulo(JsonObject j, String chave) {
         return j.has(chave) && j.get(chave).isJsonPrimitive() ? j.get(chave).getAsDouble() : null;
-    }
+    }//numeroOuNulo
 
+    /** Lê um campo numérico; se faltar, vale 0. */
     private static double num(JsonObject j, String chave) {
         Double v = numeroOuNulo(j, chave);
         return v == null ? 0 : v;
-    }
-}
+    }//num
+}//DadosJson

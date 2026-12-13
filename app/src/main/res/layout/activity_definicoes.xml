@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_definicoes.xml (DefinicoesActivity)
+    Quatro secções, umas por baixo das outras, dentro de uma ScrollView (o conteúdo é maior do que o ecrã):
+      1) Aspeto (tema)            - RadioGroup: só se pode escolher uma opção do grupo
+      2) Idioma                   - RadioGroup
+      3) Lembrete mensal          - MaterialSwitch + Spinner + botão (2026-12-08, notificações)
+      4) Sobre o projeto          - texto + botão que abre o README dentro da app
+    Todos os textos vêm de @string (res/values = português, res/values-en = inglês).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- barra de topo comum (título "Definições da app" e seta de voltar) -->
+    <include layout="@layout/barra_topo" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- ============ 1) Aspeto ============ -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/tema_titulo"
+                android:textAppearance="@style/Painel.Subtitulo" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/tema_ajuda"
+                android:textAppearance="@style/Painel.Corpo" />
+
+            <RadioGroup
+                android:id="@+id/idRgTema"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+
+                <!-- minHeight 48dp: tamanho mínimo recomendado para se tocar com o dedo -->
+                <RadioButton
+                    android:id="@+id/idRbTemaSistema"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/tema_sistema" />
+
+                <RadioButton
+                    android:id="@+id/idRbTemaClaro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/tema_claro" />
+
+                <RadioButton
+                    android:id="@+id/idRbTemaEscuro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/tema_escuro" />
+            </RadioGroup>
+
+            <!-- ============ 2) Idioma ============ -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/idioma_titulo"
+                android:textAppearance="@style/Painel.Subtitulo" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/idioma_ajuda"
+                android:textAppearance="@style/Painel.Corpo" />
+
+            <RadioGroup
+                android:id="@+id/idRgIdioma"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+
+                <RadioButton
+                    android:id="@+id/idRbIdiomaSistema"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/idioma_sistema" />
+
+                <RadioButton
+                    android:id="@+id/idRbIdiomaPt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/idioma_pt" />
+
+                <RadioButton
+                    android:id="@+id/idRbIdiomaEn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/idioma_en" />
+            </RadioGroup>
+
+            <!-- ============ 3) Lembrete mensal (notificações, 2026-12-08) ============ -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/lembrete_titulo"
+                android:textAppearance="@style/Painel.Subtitulo" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/lembrete_ajuda"
+                android:textAppearance="@style/Painel.Corpo" />
+
+            <!-- interruptor liga/desliga (versão Material 3 do Switch) -->
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/idSwLembrete"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="@string/lembrete_ativar" />
+
+            <!-- "Dia do mês" + Spinner com os dias 1 a 28 (preenchido no código com um ArrayAdapter) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:labelFor="@+id/idSpDiaLembrete"
+                    android:text="@string/lembrete_dia"
+                    android:textAppearance="@style/Painel.Corpo" />
+
+                <Spinner
+                    android:id="@+id/idSpDiaLembrete"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="96dp"
+                    android:minHeight="48dp" />
+            </LinearLayout>
+
+            <!-- "Próximo lembrete: 1 de janeiro de 2027, às 10:00." ou "O lembrete está desligado." -->
+            <TextView
+                android:id="@+id/idTvProximoLembrete"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="@style/Painel.Corpo"
+                android:textSize="12sp" />
+
+            <!-- para a demonstração: mostra já a notificação, sem esperar pelo dia -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/idBtnTestarLembrete"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/lembrete_testar" />
+
+            <!-- ============ 4) Sobre o projeto ============ -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/sobre_titulo"
+                android:textAppearance="@style/Painel.Subtitulo" />
+
+            <!-- nome, versão e autores (o texto tem %1$s para a versão, preenchido no código) -->
+            <TextView
+                android:id="@+id/idTvSobre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="@style/Painel.Corpo" />
+
+            <!-- abre o NavegadorActivity com o endereço do README -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/idBtnAbrirProjeto"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/sobre_abrir_projeto" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/sobre_ajuda_navegador"
+                android:textAppearance="@style/Painel.Corpo"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

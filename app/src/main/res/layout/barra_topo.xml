@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    barra_topo.xml: a barra de topo (MaterialToolbar) comum a todos os ecrãs, incluída com <include>.
+    Na BaseActivity: setSupportActionBar(findViewById(R.id.idToolbar)) faz dela a "ActionBar" do ecrã,
+    onde aparecem o título, a seta de voltar e o menu dos três pontos.
+-->
+<com.google.android.material.appbar.MaterialToolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/idToolbar"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:background="@color/superficie" />

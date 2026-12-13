@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_ano.xml: uma linha de CABEÇALHO DE ANO na ListView do Histórico (HistoricoAnosAdapter).
+    O ano, o resumo (recebido, investido, meses) e "Mostrar meses / Esconder meses".
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -8,16 +12,25 @@
     android:padding="12dp">
 
     <TextView
-        android:id="@+id/tvAno"
+        android:id="@+id/idTvAno"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAppearance="@style/Painel.Titulo"
         android:textSize="22sp" />
 
     <TextView
-        android:id="@+id/tvResumo"
+        android:id="@+id/idTvResumo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAppearance="@style/Painel.Corpo"
         android:textColor="@color/tinta" />
+
+    <!-- "Mostrar meses" ou "Esconder meses": tocar no ano abre ou fecha os seus meses. -->
+    <TextView
+        android:id="@+id/idTvAbrirAno"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/primaria"
+        android:textStyle="bold" />
 </LinearLayout>

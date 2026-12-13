@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Regras da cópia de segurança automática do Android até à versão 11 (API 30).
+   Decisão: a base de dados (SQLite, "painel.db") e as preferências vão para a cópia automática,
+   para o utilizador recuperar os dados ao mudar de telemóvel sem fazer nada.
+   Se preferir que nada saia do aparelho, troque cada <include> por <exclude> (ou ponha allowBackup="false").
+-->
+<full-backup-content>
+    <include domain="database" path="." />
+    <include domain="sharedpref" path="." />
+</full-backup-content>

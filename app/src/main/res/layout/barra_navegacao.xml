@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    barra_navegacao.xml: a barra de navegação (logo abaixo da barra de topo) com os 5 ecrãs principais, incluída com <include>.
+    Dentro de uma HorizontalScrollView: em ecrãs estreitos ou com letra grande, desliza para o lado.
+    Cada botão abre o seu ecrã com um Intent explícito (BaseActivity.irPara); o do ecrã atual fica "selected".
+-->
+<HorizontalScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/superficie"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/idNavEsteMes"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/tab_fundo"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="72dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/tab_este_mes"
+            android:textColor="@color/tab_texto"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/idNavHistorico"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/tab_fundo"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="72dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/tab_historico"
+            android:textColor="@color/tab_texto"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/idNavRentabilidade"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/tab_fundo"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="72dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/tab_rentabilidade"
+            android:textColor="@color/tab_texto"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/idNavValores"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/tab_fundo"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="72dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/tab_valores"
+            android:textColor="@color/tab_texto"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/idNavDados"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/tab_fundo"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="72dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/tab_dados"
+            android:textColor="@color/tab_texto"
+            android:textStyle="bold" />
+    </LinearLayout>
+</HorizontalScrollView>

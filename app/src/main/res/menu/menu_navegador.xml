@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- menu_navegador.xml: menu dos três pontos do NavegadorActivity (inflado em onCreateOptionsMenu) -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- volta a pedir a página atual -->
+    <item
+        android:id="@+id/idMenuRecarregar"
+        android:title="@string/readme_recarregar"
+        app:showAsAction="never" />
+    <!-- abre a página atual no navegador do telemóvel (Intent implícito ACTION_VIEW) -->
+    <item
+        android:id="@+id/idMenuAbrirNavegador"
+        android:title="@string/readme_abrir_navegador"
+        app:showAsAction="never" />
+</menu>

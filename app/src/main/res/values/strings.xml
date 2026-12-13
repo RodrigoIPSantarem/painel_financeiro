@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    strings.xml (PORTUGUÊS, o idioma por omissão)
+    Todos os textos que o utilizador vê estão aqui, e a tradução inglesa em values-en/strings.xml,
+    com os MESMOS nomes. No código usa-se getString(R.string.nome) e no XML @string/nome.
+    %1$s, %2$d: marcadores que o código preenche (getString(R.string.x, valor1, valor2)).
+    <plurals>: textos com singular e plural ("1 registo" / "5 registos"), lidos com getQuantityString.
+    O teste TraducoesTest garante que nenhum texto fica por traduzir.
+-->
 <resources>
     <string name="app_name">Painel Financeiro</string>
 
@@ -11,10 +19,10 @@
 
     <!-- Histórico -->
     <string name="historico_titulo">Histórico</string>
-    <string name="historico_ajuda">Todos os meses que registou, por ano. Toque em "Abrir" para ver, corrigir ou registar esse mês.</string>
-    <string name="historico_vazio">Ainda não há meses registados. Comece em "Este mês".</string>
+    <string name="historico_ajuda">Todos os meses que registou, por ano. Toque num ano para mostrar ou esconder os seus meses e em \"Abrir\" para ver, corrigir ou registar esse mês.</string>
+    <string name="historico_vazio">Ainda não há meses registados. Comece em \"Este mês\".</string>
     <string name="total_desde_inicio">Desde o início: recebeu %1$s e investiu %2$s.</string>
-    <string name="ano_resumo">recebeu %1$s · investiu %2$s · %3$d meses com receita, %4$d com investimento registado</string>
+    <string name="ano_resumo">recebeu %1$s · investiu %2$s · meses com receita: %3$d · com investimento registado: %4$d</string>
 
     <!-- Este mês -->
     <string name="mes_anterior">Anterior</string>
@@ -24,7 +32,7 @@
     <string name="voltar_a_este_mes">Voltar a este mês</string>
     <string name="escolher_mes">Escolher mês</string>
     <string name="este_mes">Este mês</string>
-    <string name="mes_passado">Mês anterior: pode registar ou corrigir</string>
+    <string name="mes_passado">Mês que já passou: pode registar ou corrigir</string>
     <string name="mes_futuro">Mês futuro</string>
     <string name="quanto_recebeu">Quanto recebeu em %1$s?</string>
     <string name="receita">Receita</string>
@@ -42,33 +50,24 @@
     <string name="totais_nao_alterados">(Os totais dos ativos não foram alterados.)</string>
     <string name="anular">Anular</string>
     <string name="meses_registados">Meses registados</string>
+    <string name="recebeu_por_registar">recebeu %1$s · investimento por registar</string>
     <string name="recebeu_investiu">recebeu %1$s · investiu %2$s</string>
-    <string name="investimento_por_registar">investimento por registar</string>
     <string name="abrir">Abrir</string>
     <string name="desc_abrir_mes">Abrir %1$s</string>
     <string name="tem_meta">Tem %1$s (%2$s) · meta %3$s</string>
     <string name="estado_abaixo">Abaixo da meta: reforçar</string>
     <string name="estado_perto">Perto da meta</string>
     <string name="estado_acima">Acima da meta: não reforçar</string>
-    <string name="confirmar_investir">Marcar %1$s como investidos em %2$s?%3$s</string>
-    <string name="confirmar_investir_somar"> Isto soma cada valor ao total do respetivo tipo de ativo.</string>
-    <string name="confirmar_investir_nao_somar"> Os totais dos ativos não são alterados.</string>
     <string name="confirmar_anular">Anular o investimento de %1$s? %2$s</string>
     <string name="confirmar_anular_somado">Os totais voltam ao que eram.</string>
     <string name="confirmar">Confirmar</string>
     <string name="cancelar">Cancelar</string>
-    <string name="aviso_abrir_valores">Abra "Os meus valores" para completar.</string>
+    <string name="aviso_abrir_valores">Abra \"Os meus valores\" para completar.</string>
 
     <!-- Os meus valores -->
     <string name="os_meus_valores">Os meus valores</string>
     <string name="valores_ajuda">Atualize quando quiser, por exemplo uma vez por mês. É só olhar para o total de cada tipo na corretora.</string>
     <string name="quanto_tem">Quanto tem em cada tipo de ativo</string>
-    <string name="campo_etfs">ETFs core (€)</string>
-    <string name="campo_acoes">Ações individuais (€)</string>
-    <string name="campo_terras">REITs (terras) (€)</string>
-    <string name="campo_cripto">Criptomoedas (€)</string>
-    <string name="campo_reserva">Reserva / caixa (€)</string>
-    <string name="campo_renda_fixa">Renda fixa (€)</string>
     <string name="total_valor">Total: %1$s</string>
     <string name="definicoes">Definições</string>
     <string name="definicoes_ajuda">Raramente mudam. Servem para o plano saber se pode investir este mês.</string>
@@ -91,36 +90,37 @@
     <string name="sem_capital">Indique o capital investido no registo para ver o ganho.</string>
     <string name="grafico_titulo">Capital investido e valor em cada registo</string>
     <string name="grafico_legenda">Cinzento: capital investido · Verde: valor que tinha</string>
-    <string name="grafico_descricao">Gráfico com %1$d registos. No último, investido %2$s e valor %3$s.</string>
+    <plurals name="grafico_descricao">
+        <item quantity="one">Gráfico com %1$d registo. Investido %2$s e valor %3$s.</item>
+        <item quantity="other">Gráfico com %1$d registos. No último, investido %2$s e valor %3$s.</item>
+    </plurals>
+    <!-- Modelos para juntar textos no ecrã (em vez de os concatenar no código Java) -->
+    <string name="nome_e_percentagem">%1$s (%2$s)</string>
+    <string name="aviso_e_ligacao">%1$s %2$s</string>
+    <string name="data_e_tipo">%1$s · %2$s</string>
     <string name="novo_registo_botao">Novo registo</string>
     <string name="editar_registo">Editar registo</string>
-    <string name="tocar_para_editar">Toque num registo para o editar.</string>
+    <string name="tocar_para_editar">Use \"Editar\" para corrigir um registo; a rentabilidade volta a ser calculada.</string>
     <string name="campo_capital">Capital realmente investido até esta data (€)</string>
-    <string name="valores_na_data">Quanto tinha em cada tipo nessa data (preenchido com "Os meus valores")</string>
-    <string name="aportes_auto">Aportes do período (€), opcional: em branco calcula-se pela diferença do capital investido</string>
+    <string name="valores_na_data">Quanto tinha em cada tipo nessa data (preenchido com \"Os meus valores\")</string>
+    <string name="aportes_auto">Aportes e levantamentos do período, opcionais: em branco calculam-se pela diferença do capital investido entre registos.</string>
     <string name="registo_linha_valor">Valor %1$s · investido %2$s</string>
     <string name="registo_linha_valor_sem">Valor %1$s · capital investido por indicar</string>
     <string name="registo_linha_ganho">Ganho %1$s (%2$s)</string>
     <string name="registo_linha_rent">Período %1$s · acumulada %2$s</string>
     <string name="rent_acumulada">Rentabilidade acumulada</string>
     <string name="rent_ultimo">Último período</string>
-    <string name="rent_aportes">Aportes registados</string>
     <string name="desde">Desde %1$s</string>
     <string name="ate">Até %1$s</string>
     <string name="sem_registos">Sem registos</string>
-    <string name="novo_registo">Novo registo a partir dos valores atuais</string>
-    <string name="novo_registo_ajuda">Usa os valores atuais de cada tipo de ativo. Se deixar os aportes em branco, soma o que marcou como investido nos meses desde o registo anterior. A Reserva/Caixa fica de fora do cálculo.</string>
     <string name="escolher_data">Escolher data</string>
     <string name="data_x">Data: %1$s</string>
     <string name="tipo_registo">Tipo de registo</string>
     <string name="aportes_opcional">Aportes no período (€), opcional</string>
-    <string name="criar_registo">Criar registo</string>
     <string name="registos">Registos</string>
     <string name="remover">Remover</string>
     <string name="desc_remover_registo">Remover registo de %1$s</string>
     <string name="confirmar_remover_registo">Remover o registo de %1$s?</string>
-    <string name="registo_total">Total %1$s · aportes %2$s</string>
-    <string name="registo_periodos">Período %1$s · acumulada %2$s</string>
     <string name="tipo_inicio">Início</string>
     <string name="tipo_31dez">31 de dezembro</string>
     <string name="tipo_aniversario">Aniversário</string>
@@ -129,7 +129,7 @@
     <string name="dados_titulo">Dados</string>
     <string name="dados_ajuda">Tudo fica guardado neste aparelho, sem internet e sem conta. Para ter os mesmos dados no telemóvel e noutro aparelho, exporte um ficheiro num e importe no outro.</string>
     <string name="copia_seguranca">Cópia de segurança</string>
-    <string name="neste_aparelho">Neste aparelho: %1$d meses, %2$d registos de rentabilidade.</string>
+    <string name="neste_aparelho">Neste aparelho · meses: %1$d · registos de rentabilidade: %2$d.</string>
     <string name="exportar">Exportar ficheiro</string>
     <string name="exportar_ajuda">Escolha onde guardar (por exemplo no Google Drive). Guarde uma cópia de vez em quando: se desinstalar a app ou apagar os dados do aparelho, perdem-se.</string>
     <string name="importar_titulo">Importar</string>
@@ -139,11 +139,11 @@
     <string name="importar_ficheiro">Importar ficheiro…</string>
     <string name="confirmar_substituir">Isto substitui TODOS os dados deste aparelho pelos do ficheiro. Continuar?</string>
     <string name="protocolo_titulo">Parâmetros do protocolo</string>
-    <string name="protocolo_exemplo">Está a usar valores de exemplo (matriz por idade, divisão dos ETFs, zonas de dívida). Para usar os seus, importe um ficheiro .json só com o que quer alterar.</string>
-    <string name="protocolo_pessoal">Está a usar os seus parâmetros (guardados só neste aparelho). Pode importar outro ficheiro .json para os alterar.</string>
+    <string name="protocolo_exemplo">Está a usar valores de exemplo (tipos de ativo, matriz por idade, divisão dos ETFs). Pode alterá-los em \"Os meus valores\" > Gerir tipos de ativo, ou importar um ficheiro .json só com o que quer alterar.</string>
+    <string name="protocolo_pessoal">Está a usar os seus parâmetros (guardados só neste aparelho). Pode alterá-los em \"Os meus valores\" > Gerir tipos de ativo, ou importar outro ficheiro .json.</string>
     <string name="importar_parametros">Importar parâmetros…</string>
     <string name="repor_parametros">Repor valores de exemplo</string>
-    <string name="confirmar_repor">Voltar aos valores de exemplo do protocolo?</string>
+    <string name="confirmar_repor">Voltar aos valores de exemplo do protocolo? Os tipos de ativo e as fases que criou são apagados.</string>
     <string name="outras_opcoes">Outras opções</string>
     <string name="carregar_exemplo">Carregar dados de exemplo</string>
     <string name="confirmar_exemplo">Carregar dados fictícios? Substitui os dados atuais deste aparelho.</string>
@@ -158,4 +158,208 @@
     <string name="msg_exemplo">Dados de exemplo carregados.</string>
     <string name="msg_apagado">Dados apagados.</string>
     <string name="msg_erro_ficheiro">Não foi possível ler ou escrever o ficheiro.</string>
+    <!-- Nomes dos tipos de ativo, das linhas da divisão e das zonas de dívida -->
+    <string name="pilar_etfs">ETFs Core</string>
+    <string name="pilar_acoes">Ações individuais</string>
+    <string name="pilar_cripto">Cripto</string>
+    <string name="pilar_terras">Terras / REITs</string>
+    <string name="pilar_reserva">Reserva / caixa</string>
+    <string name="pilar_renda_fixa">Renda fixa</string>
+    <string name="linha_despesas">Necessidades</string>
+    <string name="linha_desejos">Desejos</string>
+    <string name="linha_fundo">Fundo de emergência</string>
+    <string name="linha_investimento">Investir</string>
+    <string name="linha_amortizacao">Amortizar dívida</string>
+    <string name="zona_verde">verde</string>
+    <string name="zona_amarela">amarela</string>
+    <string name="zona_laranja">laranja</string>
+    <string name="zona_vermelha">vermelha</string>
+    <string name="zona_emergencia">de emergência</string>
+
+    <!-- Avisos do plano -->
+    <string name="aviso_definir_valores">Indique as despesas fixas mensais e o fundo de emergência em \"Os meus valores\" para o plano ser exato. Até lá assumo um fundo de 4 meses.</string>
+    <string name="aviso_sem_valores">Ainda não indicou quanto tem em cada tipo de ativo. Preencha em \"Os meus valores\"; até lá o aporte reparte-se pelas metas.</string>
+    <string name="aviso_sem_investimento">Este mês o protocolo não manda investir (fundo de emergência ou dívida em primeiro lugar).</string>
+    <string name="aviso_matriz_soma">A matriz da fase %1$s soma %2$s%% em vez de 100%%. Verifique os parâmetros do protocolo.</string>
+
+    <!-- Erros de regras e de ficheiros -->
+    <string name="erro_guardar">Não foi possível guardar: %1$s</string>
+    <string name="erro_zona_desconhecida">Zona de dívida desconhecida: %1$s</string>
+    <string name="erro_fase_desconhecida">Fase de idade desconhecida: %1$s</string>
+    <string name="erro_zona_invalida">Zona de dívida inválida.</string>
+    <string name="erro_fase_invalida">Fase de idade inválida.</string>
+    <string name="erro_tipo_ativo">Tipo de ativo desconhecido: %1$s.</string>
+    <string name="erro_valores_negativos">Os valores têm de ser números iguais ou superiores a zero.</string>
+    <string name="erro_pesos_pie" formatted="false">Os pesos do pie_core têm de somar 100%.</string>
+    <string name="erro_matriz_invalida">Matriz inválida na fase %1$s (%2$s).</string>
+    <string name="erro_mes_investido_receita">Este mês já foi marcado como investido. Anule primeiro para alterar a receita.</string>
+    <string name="erro_mes_investido_refazer">Este mês já foi marcado como investido. Anule primeiro se quiser refazer.</string>
+    <string name="erro_mes_nao_investido">Este mês ainda não foi marcado como investido.</string>
+    <string name="erro_data_invalida">Indique uma data válida.</string>
+    <string name="erro_tipo_registo">Tipo de registo inválido.</string>
+    <string name="erro_capital_invalido">O capital investido tem de ser um número igual ou superior a zero.</string>
+    <string name="erro_registo_inexistente">Esse registo já não existe.</string>
+    <string name="erro_registo_duplicado">Já existe um registo nessa data.</string>
+    <string name="erro_receita_invalida">A receita tem de ser um número igual ou superior a zero.</string>
+    <string name="erro_ficheiro_nao_copia">Ficheiro inválido: não é uma cópia de segurança do Painel Financeiro.</string>
+    <string name="erro_ficheiro_ilegivel">Ficheiro inválido: não é um ficheiro .json legível.</string>
+    <string name="erro_ficheiro_formato">Ficheiro inválido: o conteúdo não tem o formato esperado.</string>
+    <string name="erro_ficheiro_versao">Ficheiro inválido ou de uma versão mais recente da app. Atualize a app e tente de novo.</string>
+    <string name="erro_ficheiro_sem_meses">Ficheiro inválido: faltam os meses.</string>
+    <string name="erro_ficheiro_sem_registos">Ficheiro inválido: faltam os registos.</string>
+    <string name="erro_ficheiro_mes">Ficheiro inválido: mês \"%1$s\".</string>
+    <string name="erro_ficheiro_data">Ficheiro inválido: data de registo \"%1$s\".</string>
+    <!-- Menu, definições da app e partilha -->
+    <string name="menu_partilhar">Partilhar resumo do mês</string>
+    <string name="menu_definicoes_app">Definições da app</string>
+    <string name="definicoes_app_titulo">Definições da app</string>
+    <string name="tema_titulo">Aspeto</string>
+    <string name="tema_ajuda">Escolha entre o tema claro, o escuro ou o do sistema.</string>
+    <string name="tema_sistema">Igual ao sistema</string>
+    <string name="tema_claro">Claro</string>
+    <string name="tema_escuro">Escuro</string>
+    <string name="idioma_titulo">Idioma</string>
+    <string name="idioma_ajuda">Escolha o idioma da app. A mudança é imediata e não depende das definições do telemóvel.</string>
+    <string name="idioma_sistema">Igual ao sistema</string>
+    <string name="idioma_pt">Português</string>
+    <string name="idioma_en">English</string>
+    <string name="partilhar_com">Partilhar resumo com</string>
+    <string name="partilha_titulo">Painel Financeiro · %1$s</string>
+    <string name="partilha_receita">Receita: %1$s</string>
+    <string name="partilha_investir">A investir: %1$s</string>
+    <string name="partilha_destino">%1$s: %2$s</string>
+    <string name="partilha_sem_dados">Ainda não há nada para partilhar. Indique primeiro a receita do mês em \"Este mês\".</string>
+    <string name="partilha_sem_apps">Não há nenhuma app que aceite texto para partilhar.</string>
+
+    <!-- Escolher mês por ano -->
+    <string name="ano_anterior_botao">‹ %1$d</string>
+    <string name="ano_seguinte_botao">%1$d ›</string>
+    <string name="desc_ano_anterior">Ano anterior</string>
+    <string name="desc_ano_seguinte">Ano seguinte</string>
+    <string name="legenda_meses">Destacados: meses com receita ou investimento registado. Use as setas para mudar de ano.</string>
+    <string name="resumo_ano_dialogo">Em %1$d recebeu %2$s e investiu %3$s.</string>
+    <string name="resumo_ano_vazio">Ainda não há nada registado em %1$d.</string>
+
+    <!-- Já investi por tipo de ativo -->
+    <string name="investir_titulo">O que já investiu em %1$s?</string>
+    <string name="investir_mais_titulo">O que mais investiu em %1$s?</string>
+    <string name="corrigir_investido_titulo">Corrigir o que investiu em %1$s</string>
+    <string name="corrigir_parcial">Corrigir o que marquei</string>
+    <string name="tipo_guardado_soma">Guardado. A fase %1$s soma agora %2$s: ajuste as metas em \"Fases de idade e metas\".</string>
+    <string name="destino_feito">Já investido</string>
+    <string name="ja_investi_mais">Já investi mais</string>
+    <string name="investido_parcial">Já marcou %1$s de %2$s. Falta: %3$s.</string>
+    <string name="investido_parcial_somado">Os valores marcados foram somados aos totais.</string>
+    <string name="investido_parcial_nao_somado">Os totais dos ativos não são alterados.</string>
+    <string name="alterar">Alterar</string>
+
+    <!-- Tipos de ativo e definições do protocolo -->
+    <string name="campo_valor">%1$s (€)</string>
+    <string name="gerir_tipos">Gerir tipos de ativo</string>
+    <string name="gerir_definicoes">Gerir fases de idade e divisão dos ETFs</string>
+    <string name="protocolo_ecra_titulo">Tipos de ativo e definições</string>
+    <string name="protocolo_ecra_ajuda">Adapte o protocolo a si: os tipos de ativo, as metas de cada fase de idade e a divisão dos ETFs. Fica guardado só neste aparelho e vai na cópia de segurança.</string>
+    <string name="tipos_titulo">Tipos de ativo</string>
+    <string name="tipos_ajuda">Mude o nome e a meta, crie tipos novos, esconda os que não usa ou apague qualquer tipo, também os de fábrica. Os escondidos saem dos formulários e do plano do mês, mas o valor guardado mantém-se. Os meses já investidos não mudam.</string>
+    <string name="tipo_detalhe">Meta na fase %1$s: %2$s</string>
+    <string name="tipo_criado">criado por si</string>
+    <string name="tipo_oculto">escondido</string>
+    <string name="tipo_meta_nota" formatted="false">As metas de cada fase devem somar 100%. As das outras fases mudam-se em \"Fases de idade e metas\".</string>
+    <string name="novo_tipo">Novo tipo de ativo</string>
+    <string name="editar_tipo">Editar tipo de ativo</string>
+    <string name="campo_nome">Nome</string>
+    <string name="campo_meta_fase">Meta na fase %1$s, em %%</string>
+    <string name="editar">Editar</string>
+    <string name="apagar">Apagar</string>
+    <string name="desc_editar">Editar %1$s</string>
+    <string name="desc_apagar">Apagar %1$s</string>
+    <string name="desc_visivel">Mostrar %1$s</string>
+    <string name="confirmar_apagar_tipo">Apagar o tipo de ativo %1$s? As metas e o valor guardado deste tipo também se apagam; os meses e registos antigos ficam como estavam.</string>
+    <string name="msg_apagado_tipo">Tipo de ativo apagado.</string>
+    <string name="fases_titulo">Fases de idade e metas</string>
+    <string name="fases_ajuda" formatted="false">Cada fase diz que parte do portefólio deve ir para cada tipo de ativo e deve somar 100%. A fase em uso escolhe-se em \"Os meus valores\".</string>
+    <string name="fase_em_uso">%1$s · em uso</string>
+    <string name="fase_soma">Soma: %1$s</string>
+    <string name="nova_fase">Nova fase</string>
+    <string name="editar_fase">Editar fase</string>
+    <string name="campo_nome_fase">Nome da fase (por exemplo 60+)</string>
+    <string name="campo_meta_tipo">%1$s, em %%</string>
+    <string name="confirmar_apagar_fase">Apagar a fase %1$s?</string>
+    <string name="pie_titulo">Divisão dos ETFs</string>
+    <string name="pie_ajuda" formatted="false">Como o valor a investir em ETFs se divide pelos fundos da carteira. Os pesos têm de somar 100%.</string>
+    <string name="pie_vazio">Sem fundos: o valor dos ETFs não é dividido.</string>
+    <string name="editar_pie">Editar divisão</string>
+    <string name="campo_fundo">Fundo</string>
+    <string name="campo_peso" formatted="false">Peso (%)</string>
+    <string name="adicionar_fundo">Adicionar fundo</string>
+
+    <!-- Registos -->
+    <string name="levantamentos_opcional">Levantamentos no período (€), opcional</string>
+    <string name="desc_editar_registo">Editar registo de %1$s</string>
+
+    <!-- Erros do editor do protocolo -->
+    <string name="erro_nome_vazio">Indique um nome.</string>
+    <string name="erro_nome_repetido">Já existe \"%1$s\".</string>
+    <string name="erro_meta_invalida">As metas têm de estar entre 0 e 100.</string>
+    <string name="erro_fase_em_uso">A fase %1$s está em uso. Escolha outra fase em \"Os meus valores\" antes de a apagar.</string>
+    <string name="erro_sem_fases">Tem de haver pelo menos uma fase de idade.</string>
+    <string name="erro_sem_tipos">Tem de haver pelo menos um tipo de ativo.</string>
+
+    <!-- Ordenação (muitos anos de utilização) -->
+    <string name="ordenar_por">Ordenar por</string>
+    <string name="ordem_recentes">Mais recentes primeiro</string>
+    <string name="ordem_antigos">Mais antigos primeiro</string>
+    <string name="ordem_melhor_rentabilidade">Melhor rentabilidade do período</string>
+    <string name="ordem_pior_rentabilidade">Pior rentabilidade do período</string>
+    <string name="ordem_maior_ganho">Maior ganho</string>
+    <string name="ordem_maior_receita">Maior receita primeiro</string>
+    <string name="ordem_maior_investimento">Maior investimento primeiro</string>
+    <string name="mostrar_todos_registos">Mostrar todos os registos (%1$d)</string>
+    <string name="mostrar_menos_registos">Mostrar só os %1$d primeiros</string>
+    <string name="grafico_ultimos">O gráfico mostra os %1$d registos mais recentes, de %2$d.</string>
+    <string name="ano_mostrar">Mostrar meses</string>
+    <string name="ano_esconder">Esconder meses</string>
+    <string name="desc_mostrar_ano">Mostrar os meses de %1$d</string>
+    <string name="desc_esconder_ano">Esconder os meses de %1$d</string>
+
+    <!-- Sobre o projeto -->
+    <string name="sobre_titulo">Sobre o projeto</string>
+    <string name="sobre_texto">Painel Financeiro, versão %1$s. Trabalho de Programação de Dispositivos Móveis (2026/27) de Rodrigo Silva e Guilherme Caçador.</string>
+    <string name="sobre_abrir_projeto">Ver o README do projeto</string>
+    <string name="sobre_ajuda_navegador">Abre o README do projeto no GitHub, dentro da app. É a única parte da app que usa a internet.</string>
+    <string name="readme_titulo">Sobre o projeto</string>
+    <string name="readme_recarregar">Recarregar</string>
+    <string name="readme_abrir_navegador">Abrir no navegador</string>
+    <string name="readme_erro_titulo">Sem ligação à internet</string>
+    <string name="readme_erro_texto">Não foi possível abrir o README do projeto. Verifique a ligação e tente de novo.</string>
+    <string name="readme_tentar_de_novo">Tentar de novo</string>
+    <string name="sobre_sem_navegador">Não há nenhum navegador para abrir a ligação.</string>
+    <!-- 2026-12-08 - Lembrete mensal (notificações) -->
+    <string name="lembrete_titulo">Lembrete mensal</string>
+    <string name="lembrete_ajuda">Uma notificação no dia escolhido, às 10:00, se ainda faltar registar a receita ou marcar o investimento do mês.</string>
+    <string name="lembrete_ativar">Lembrar-me de registar e investir</string>
+    <string name="lembrete_dia">Dia do mês</string>
+    <string name="lembrete_proximo">Próximo lembrete: %1$s, às %2$s.</string>
+    <string name="lembrete_desligado">O lembrete está desligado.</string>
+    <string name="lembrete_testar">Enviar um lembrete agora</string>
+    <string name="lembrete_enviado">Lembrete enviado. Veja a barra de notificações.</string>
+    <string name="lembrete_permissao_explicacao">Sem a permissão de notificações, a app não consegue mostrar o lembrete.</string>
+    <string name="lembrete_permissao_manual">Se mudar de ideias, ative as notificações nas definições da app.</string>
+    <string name="canal_lembretes_nome">Lembretes de investimento</string>
+    <string name="canal_lembretes_descricao">Lembrete mensal para registar a receita e investir.</string>
+    <string name="lembrete_notificacao_titulo">Lembrete de %1$s</string>
+    <string name="lembrete_sem_receita">Ainda não registou a receita deste mês. Toque para planear o investimento.</string>
+    <string name="lembrete_por_investir">Recebeu %1$s e ainda não marcou o investimento. Toque para ver onde investir.</string>
+    <plurals name="lembrete_parcial">
+        <item quantity="one">Já marcou parte do investimento. Falta %1$d tipo de ativo.</item>
+        <item quantity="other">Já marcou parte do investimento. Faltam %1$d tipos de ativo.</item>
+    </plurals>
+    <string name="lembrete_investido">O investimento deste mês já está todo marcado.</string>
+    <string name="lembrete_acao_definicoes">Mudar o lembrete</string>
+    <!-- quando um mês registado não tem nenhum tipo de ativo com valor -->
+    <string name="nada">nada</string>
+    <!-- 2026-12-09 - escolher o mês e o ano no cartão da receita -->
+    <string name="mes_e_ano_receita">Mês e ano da receita</string>
+    <string name="desc_sp_mes">Mês</string>
+    <string name="desc_sp_ano">Ano</string>
 </resources>

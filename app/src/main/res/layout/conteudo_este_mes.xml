@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    conteudo_este_mes.xml: o conteúdo do ecrã "Este mês" (MainActivity), dentro de uma ScrollView.
+    De cima para baixo:
+      cabeçalho com o mês e as setas (mês anterior / seguinte, "Hoje", escolher mês por ano);
+      cartão da receita: escolher o mês e o ano (dois Spinner), o campo da receita e "Guardar";
+      cartão "mês registado" (aparece depois de "Já investi");
+      cartão "divisão da receita" (barra colorida + lista);
+      cartão "onde investir" (lista de tipos de ativo, "Somar aos totais", "Já investi");
+      avisos (criados no código) e "Meses registados".
+    Os cartões aparecem e desaparecem no código com setVisibility(VISIBLE / GONE).
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/idTvTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/Painel.Titulo" />
+
+        <TextView
+            android:id="@+id/idTvSubtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/Painel.Corpo" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/idBtnAnterior"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:maxLines="1"
+                android:paddingHorizontal="8dp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:contentDescription="@string/desc_mes_anterior"
+                android:text="@string/mes_anterior" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/idBtnEscolherMes"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1.4"
+                android:contentDescription="@string/escolher_mes"
+                android:maxLines="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/idBtnSeguinte"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:maxLines="1"
+                android:paddingHorizontal="8dp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:contentDescription="@string/desc_mes_seguinte"
+                android:text="@string/mes_seguinte" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/idBtnHoje"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/voltar_a_este_mes"
+            android:visibility="gone" />
+
+        <!-- Receita -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Painel.Cartao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!--
+                    2026-12-09 - escolher o mês e o ano aqui mesmo, ao lado da receita.
+                    Dois Spinner lado a lado (layout_weight): o do mês ocupa mais espaço que o do ano.
+                    São preenchidos no código com ArrayAdapter (como o populateSpinner do professor)
+                    e acompanham as setas e o diálogo "Escolher mês".
+                -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mes_e_ano_receita"
+                    android:textAppearance="@style/Painel.Corpo" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+
+                    <Spinner
+                        android:id="@+id/idSpMesReceita"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.6"
+                        android:contentDescription="@string/desc_sp_mes"
+                        android:minHeight="48dp" />
+
+                    <Spinner
+                        android:id="@+id/idSpAnoReceita"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/desc_sp_ano"
+                        android:minHeight="48dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/idTvPerguntaReceita"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/Painel.Subtitulo" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/idTilReceita"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="@string/receita"
+                    app:suffixText="€">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/idEtReceita"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:inputType="numberDecimal"
+                        android:textSize="24sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/idBtnGuardarReceita"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/guardar_receita"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Mês já investido -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/idCardInvestido"
+            style="@style/Painel.Cartao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/menta">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/idTvInvestidoTitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/Painel.Subtitulo"
+                    android:textColor="@color/primaria" />
+
+                <TextView
+                    android:id="@+id/idTvInvestidoTexto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/Painel.Corpo"
+                    android:textColor="@color/tinta" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/idBtnAlterarInvestido"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="@string/alterar" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/idBtnAnular"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/anular" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Para onde vai o dinheiro -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/idCardDivisao"
+            style="@style/Painel.Cartao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/para_onde_vai"
+                    android:textAppearance="@style/Painel.Subtitulo" />
+
+                <LinearLayout
+                    android:id="@+id/idBarraDivisao"
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:layout_marginVertical="12dp"
+                    android:orientation="horizontal" />
+
+                <LinearLayout
+                    android:id="@+id/idListaDivisao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Onde investir -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/idCardInvestir"
+            style="@style/Painel.Cartao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/idTvOndeInvestir"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/Painel.Subtitulo" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/onde_investir_ajuda"
+                    android:textAppearance="@style/Painel.Corpo" />
+
+                <LinearLayout
+                    android:id="@+id/idListaDestinos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+
+                <!-- Só aparece quando já marcou parte dos tipos de ativo do mês. -->
+                <TextView
+                    android:id="@+id/idTvParcial"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:padding="12dp"
+                    android:background="@color/menta"
+                    android:textAppearance="@style/Painel.Corpo"
+                    android:textColor="@color/tinta"
+                    android:visibility="gone" />
+
+                <CheckBox
+                    android:id="@+id/idCbSomar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/somar_aos_totais" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/idBtnInvestir"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/ja_investi"
+                    android:textSize="18sp" />
+
+                <!-- só num mês investido em parte: abre a lista toda para corrigir (2026-12-13) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/idBtnCorrigirParcial"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:text="@string/corrigir_parcial"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/idCardSemInvestimento"
+            style="@style/Painel.Cartao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sem_investimento_titulo"
+                    android:textAppearance="@style/Painel.Subtitulo" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sem_investimento_texto"
+                    android:textAppearance="@style/Painel.Corpo" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Avisos -->
+        <LinearLayout
+            android:id="@+id/idListaAvisos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <!-- Histórico -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/idCardHistorico"
+            style="@style/Painel.Cartao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/meses_registados"
+                    android:textAppearance="@style/Painel.Subtitulo" />
+
+                <LinearLayout
+                    android:id="@+id/idListaHistorico"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

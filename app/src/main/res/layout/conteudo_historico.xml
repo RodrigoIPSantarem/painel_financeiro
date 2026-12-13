@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    conteudo_historico.xml: o conteúdo do ecrã Histórico.
+    Total desde o início, o Spinner da ordem e a LISTVIEW (idLvHistorico).
+    Aqui é uma ListView a sério (não está dentro de uma ScrollView), porque pode ter centenas de linhas:
+    a ListView só cria as linhas que cabem no ecrã e reaproveita-as ao deslizar (convertView).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/historico_titulo"
+        android:textAppearance="@style/Painel.Titulo" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/historico_ajuda"
+        android:textAppearance="@style/Painel.Corpo" />
+
+    <TextView
+        android:id="@+id/idTvTotal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textAppearance="@style/Painel.Subtitulo" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="@string/ordenar_por"
+            android:textAppearance="@style/Painel.Corpo" />
+
+        <Spinner
+            android:id="@+id/idSpOrdemHistorico"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/idTvVazio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/historico_vazio"
+        android:textAppearance="@style/Painel.Corpo"
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/idLvHistorico"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:paddingBottom="16dp" />
+</LinearLayout>

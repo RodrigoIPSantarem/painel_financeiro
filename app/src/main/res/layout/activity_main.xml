@@ -1,34 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_main.xml (MainActivity, ecrã "Este mês")
+    Estrutura comum aos 5 ecrãs principais, com <include> (reaproveitar layouts, sem os repetir):
+      barra_topo.xml        -> a Toolbar com o título e o menu dos três pontos;
+      barra_navegacao.xml   -> os 5 separadores (Este mês, Histórico, Rentabilidade, Os meus valores, Dados);
+      conteudo_este_mes.xml -> o conteúdo deste ecrã (dentro de uma ScrollView).
+    layout_weight="1" no conteúdo: ocupa todo o espaço que sobra por baixo das duas barras.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@android:color/white"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="12dp"
-        android:text="@string/app_name"
-        android:textAppearance="@style/Painel.Subtitulo"
-        android:textSize="20sp" />
+    <include layout="@layout/barra_topo" />
 
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tabs"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@android:color/white"
-        app:tabIndicatorColor="@color/primaria"
-        app:tabMode="scrollable"
-        app:tabSelectedTextColor="@color/primaria"
-        app:tabTextColor="@color/apagado" />
+    <include layout="@layout/barra_navegacao" />
 
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/pager"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1">
+
+        <include layout="@layout/conteudo_este_mes" />
+    </FrameLayout>
 </LinearLayout>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    dialogo_mes_ano.xml: o conteúdo do diálogo "Escolher mês" (MainActivity.escolherMes).
+    Setas para mudar de ano, uma GridLayout onde o código põe os 12 botões dos meses (3 colunas)
+    e o resumo do ano. É "inflado" no código e dado ao diálogo com setView.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/idBtnAnoAnterior"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/desc_ano_anterior" />
+
+        <TextView
+            android:id="@+id/idTvAno"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textAppearance="@style/Painel.Titulo"
+            android:textSize="24sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/idBtnAnoSeguinte"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/desc_ano_seguinte" />
+    </LinearLayout>
+
+    <!-- Os 12 meses, em 3 colunas; os botões são criados no código. -->
+    <GridLayout
+        android:id="@+id/idGradeMeses"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:columnCount="3" />
+
+    <TextView
+        android:id="@+id/idTvResumoAno"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textAppearance="@style/Painel.Corpo"
+        android:textColor="@color/tinta" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/legenda_meses"
+        android:textAppearance="@style/Painel.Corpo" />
+</LinearLayout>

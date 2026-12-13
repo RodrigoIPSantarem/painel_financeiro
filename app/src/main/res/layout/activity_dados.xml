@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_dados.xml (DadosActivity)
+    barra de topo + conteudo_dados.xml (exportar, importar, exemplo, apagar) + barra de navegação, com <include>.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <include layout="@layout/barra_topo" />
+
+    <include layout="@layout/barra_navegacao" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <include layout="@layout/conteudo_dados" />
+    </FrameLayout>
+</LinearLayout>

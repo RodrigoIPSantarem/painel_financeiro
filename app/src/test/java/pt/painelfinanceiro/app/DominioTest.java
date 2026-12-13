@@ -14,9 +14,11 @@ import org.junit.Test;
 import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import pt.painelfinanceiro.app.domain.Allocation;
+import pt.painelfinanceiro.app.domain.Aviso;
 import pt.painelfinanceiro.app.domain.Contribution;
 import pt.painelfinanceiro.app.domain.Dados;
 import pt.painelfinanceiro.app.domain.DadosJson;
@@ -36,6 +38,18 @@ public class DominioTest {
     private static final String CH = "2026-10";
     private static final String AGORA = "2026-10-25T12:00:00.000Z";
     private static final Protocolo P = Protocolo.padrao();
+
+    private static final Locale PT = Locale.forLanguageTag("pt-PT");
+
+    /** Os recursos de string dos avisos de um plano (os textos em si estão em strings.xml). */
+    private static List<Integer> recursos(Plano p) {
+        return p.avisos().stream().map(Aviso::recurso).collect(java.util.stream.Collectors.toList());
+    }
+
+    /** O recurso da mensagem de erro que DadosJson.deJson lança para este texto. */
+    private static int erroDe(String json) {
+        return assertThrows(RegraException.class, () -> DadosJson.deJson(json)).recurso();
+    }
 
     private static Dados exemplo() {
         return Operacoes.exemploFicticio(HOJE, AGORA);
@@ -116,7 +130,9 @@ public class DominioTest {
         JsonObject local = JsonParser.parseString("{\"matriz_idade\":{\"50+\":{\"etfs\":0.25,\"acoes\":0.05,\"cripto\":0.05,\"terras\":0.3,\"reserva\":0.15,\"renda_fixa\":0.15}}}").getAsJsonObject();
         Allocation.Resultado r = Allocation.calcular(1000, "verde", 10, "50+", P.fundir(local));
         assertEquals(1, r.avisos().size());
-        assertTrue(r.avisos().get(0).contains("95"));
+        assertEquals(R.string.aviso_matriz_soma, r.avisos().get(0).recurso());
+        assertEquals("50+", r.avisos().get(0).args()[0]);
+        assertEquals("95", r.avisos().get(0).args()[1]);
     }
 
     @Test
@@ -231,7 +247,7 @@ public class DominioTest {
         Dados d = Operacoes.definirDefinicoes(exemplo(), "23-30", "verde", 600.0, 500.0, AGORA);
         Plano p = PlanoService.calcular(d, P, CH, 1500.0);
         assertEquals(0.0, p.investir(), 0);
-        assertTrue(String.join(" ", p.avisos()).contains("não manda investir"));
+        assertTrue(recursos(p).contains(R.string.aviso_sem_investimento));
     }
 
     @Test
@@ -239,8 +255,9 @@ public class DominioTest {
         Dados d = Dados.vazios(AGORA);
         Plano p = PlanoService.calcular(d, P, CH, 1000.0);
         assertEquals(250.0, p.investir(), 0);
-        assertTrue(String.join(" ", p.avisos()).contains("despesas fixas"));
-        assertTrue(String.join(" ", p.avisos()).contains("quanto tem em cada tipo"));
+        assertTrue(recursos(p).contains(R.string.aviso_definir_valores));
+        assertTrue(recursos(p).contains(R.string.aviso_sem_valores));
+        assertTrue(p.avisos().stream().allMatch(Aviso::abrirValores)); // ambos levam a "Os meus valores"
         assertEquals(125.0, aporte(p, "etfs"), 0); // sem valores: segue as metas (250 × 50%)
     }
 
@@ -258,10 +275,12 @@ public class DominioTest {
     @Test
     public void mesesChavesRotulosENavegacao() {
         assertEquals("2026-10", Tempo.chaveMes(HOJE));
-        assertEquals("Outubro 2026", Tempo.rotuloMes("2026-10"));
+        assertEquals("Outubro 2026", Tempo.rotuloMes("2026-10", PT));
+        assertEquals("October 2026", Tempo.rotuloMes("2026-10", Locale.ENGLISH));
         assertEquals("2027-01", Tempo.somarMeses("2026-12", 1));
         assertEquals("2025-12", Tempo.somarMeses("2026-01", -1));
-        assertEquals("31 dez 2026", Tempo.dataCurta("2026-12-31"));
+        assertEquals("31 dez 2026", Tempo.dataCurta("2026-12-31", PT));
+        assertEquals("31 Dec 2026", Tempo.dataCurta("2026-12-31", Locale.ENGLISH));
         assertEquals(24, Tempo.agora().length());
     }
 
@@ -277,7 +296,7 @@ public class DominioTest {
         assertEquals(d0.valores.get("acoes") + 67.9, d1.valores.get("acoes"), 0.001);
         assertEquals(d0.valores.get("cripto"), d1.valores.get("cripto"), 0);
         RegraException e = assertThrows(RegraException.class, () -> Operacoes.marcarInvestido(d1, CH, 1500, true, AGORA));
-        assertTrue(e.getMessage().contains("já foi marcado"));
+        assertEquals(R.string.erro_mes_investido_refazer, e.recurso());
         assertFalse(d0.meses.get(CH).jaInvestido()); // o original não foi alterado
     }
 
@@ -357,7 +376,7 @@ public class DominioTest {
         assertEquals(0.5, d.protocolo().matrizIdade.get("23-30").get("etfs"), 0);
 
         JsonObject mau = JsonParser.parseString("{\"pie_core\":{\"A\":0.5,\"B\":0.2}}").getAsJsonObject();
-        assertTrue(assertThrows(RegraException.class, () -> Operacoes.definirProtocolo(Dados.vazios(AGORA), mau, AGORA)).getMessage().contains("somar 100%"));
+        assertTrue(assertThrows(RegraException.class, () -> Operacoes.definirProtocolo(Dados.vazios(AGORA), mau, AGORA)).recurso() == R.string.erro_pesos_pie);
     }
 
     // ---------- cópia de segurança e sincronização ----------
@@ -393,12 +412,12 @@ public class DominioTest {
 
     @Test
     public void recusaFicheirosQueNaoSaoDaApp() {
-        assertTrue(assertThrows(RegraException.class, () -> DadosJson.deJson("[]")).getMessage().contains("Ficheiro inválido"));
-        assertTrue(assertThrows(RegraException.class, () -> DadosJson.deJson("isto não é json {")).getMessage().contains("legível"));
-        assertTrue(assertThrows(RegraException.class, () -> DadosJson.deJson("{\"versao\":99,\"meses\":{},\"registos\":[]}")).getMessage().contains("versão mais recente"));
-        assertTrue(assertThrows(RegraException.class, () -> DadosJson.deJson("{\"versao\":1,\"meses\":[],\"registos\":[]}")).getMessage().contains("faltam os meses"));
-        assertTrue(assertThrows(RegraException.class, () -> DadosJson.deJson("{\"versao\":1,\"meses\":{\"x\":{}},\"registos\":[]}")).getMessage().contains("mês"));
-        assertTrue(assertThrows(RegraException.class, () -> DadosJson.deJson("{\"ola\":1}")).getMessage().contains("Ficheiro inválido"));
+        assertEquals(R.string.erro_ficheiro_nao_copia, erroDe("[]"));
+        assertEquals(R.string.erro_ficheiro_ilegivel, erroDe("isto não é json {"));
+        assertEquals(R.string.erro_ficheiro_versao, erroDe("{\"versao\":99,\"meses\":{},\"registos\":[]}"));
+        assertEquals(R.string.erro_ficheiro_sem_meses, erroDe("{\"versao\":1,\"meses\":[],\"registos\":[]}"));
+        assertEquals(R.string.erro_ficheiro_mes, erroDe("{\"versao\":1,\"meses\":{\"x\":{}},\"registos\":[]}"));
+        assertEquals(R.string.erro_ficheiro_nao_copia, erroDe("{\"ola\":1}"));
     }
 
     @Test

@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    values-en/strings.xml: a tradução INGLESA de values/strings.xml (mesmos nomes).
+    O Android usa este ficheiro quando o idioma da app (ou do telemóvel) é inglês.
+-->
+<resources>
+    <string name="app_name">Finance Dashboard</string>
+
+    <!-- English translation. The default language (values/strings.xml) is Portuguese. -->
+
+    <!-- Tabs -->
+    <string name="tab_este_mes">This month</string>
+    <string name="tab_valores">My values</string>
+    <string name="tab_rentabilidade">Returns</string>
+    <string name="tab_dados">Data</string>
+    <string name="tab_historico">History</string>
+
+    <!-- Histórico -->
+    <string name="historico_titulo">History</string>
+    <string name="historico_ajuda">Every month you recorded, by year. Tap a year to show or hide its months, and \"Open\" to view, correct or record that month.</string>
+    <string name="historico_vazio">No months recorded yet. Start in \"This month\".</string>
+    <string name="total_desde_inicio">Since the start: you received %1$s and invested %2$s.</string>
+    <string name="ano_resumo">received %1$s · invested %2$s · months with income: %3$d · with investment recorded: %4$d</string>
+
+    <!-- Este mês -->
+    <string name="mes_anterior">Previous</string>
+    <string name="mes_seguinte">Next</string>
+    <string name="desc_mes_anterior">Previous month</string>
+    <string name="desc_mes_seguinte">Next month</string>
+    <string name="voltar_a_este_mes">Back to this month</string>
+    <string name="escolher_mes">Choose month</string>
+    <string name="este_mes">This month</string>
+    <string name="mes_passado">Past month: you can record or correct it</string>
+    <string name="mes_futuro">Future month</string>
+    <string name="quanto_recebeu">How much did you receive in %1$s?</string>
+    <string name="receita">Income</string>
+    <string name="guardar_receita">Save income</string>
+    <string name="para_onde_vai">Where the money goes</string>
+    <string name="onde_investir">Where to invest the %1$s</string>
+    <string name="onde_investir_ajuda">Whatever is below its target gets more. Whatever is already above gets nothing, because nothing is sold to rebalance.</string>
+    <string name="somar_aos_totais">Add these amounts to the totals of each asset type</string>
+    <string name="somar_passado">(off by default for past months, because your current totals should already include this money)</string>
+    <string name="ja_investi">I have invested</string>
+    <string name="sem_investimento_titulo">No investing this month</string>
+    <string name="sem_investimento_texto">See the warning below.</string>
+    <string name="mes_registado">%1$s is already recorded</string>
+    <string name="mes_registado_texto">You invested %1$s: %2$s.</string>
+    <string name="totais_nao_alterados">(The asset totals were not changed.)</string>
+    <string name="anular">Undo</string>
+    <string name="meses_registados">Recorded months</string>
+    <string name="recebeu_por_registar">received %1$s · investment not recorded yet</string>
+    <string name="recebeu_investiu">received %1$s · invested %2$s</string>
+    <string name="abrir">Open</string>
+    <string name="desc_abrir_mes">Open %1$s</string>
+    <string name="tem_meta">You have %1$s (%2$s) · target %3$s</string>
+    <string name="estado_abaixo">Below target: top up</string>
+    <string name="estado_perto">Close to target</string>
+    <string name="estado_acima">Above target: do not add</string>
+    <string name="confirmar_anular">Undo the investment of %1$s? %2$s</string>
+    <string name="confirmar_anular_somado">The totals go back to what they were.</string>
+    <string name="confirmar">Confirm</string>
+    <string name="cancelar">Cancel</string>
+    <string name="aviso_abrir_valores">Open \"My values\" to complete it.</string>
+
+    <!-- Os meus valores -->
+    <string name="os_meus_valores">My values</string>
+    <string name="valores_ajuda">Update whenever you like, for example once a month. Just look at the total of each type at your broker.</string>
+    <string name="quanto_tem">How much you hold in each asset type</string>
+    <string name="total_valor">Total: %1$s</string>
+    <string name="definicoes">Settings</string>
+    <string name="definicoes_ajuda">These rarely change. They let the plan know whether you can invest this month.</string>
+    <string name="despesas_fixas">Fixed expenses per month (€)</string>
+    <string name="fundo_emergencia">Emergency fund (€)</string>
+    <string name="dividas">Debts</string>
+    <string name="fase_idade">Age stage</string>
+    <string name="sem_dividas">I have no debts</string>
+    <string name="zona_x">%1$s zone</string>
+    <string name="guardar">Save</string>
+    <string name="guardado">Saved.</string>
+
+    <!-- Rentabilidade -->
+    <string name="rentabilidade_titulo">Yearly returns</string>
+    <string name="rentabilidade_ajuda">On 31 December and on your investing anniversary, record how much you invested and how much you hold. The app works out the gain and the return (Modified Dietz method, chained between records).</string>
+    <string name="valor_ultimo_registo">Value at the last record</string>
+    <string name="capital_investido">Capital invested</string>
+    <string name="ganho">Gain or loss</string>
+    <string name="ganho_valor">%1$s (%2$s)</string>
+    <string name="sem_capital">Enter the capital invested in the record to see the gain.</string>
+    <string name="grafico_titulo">Capital invested and value at each record</string>
+    <string name="grafico_legenda">Grey: capital invested · Green: value you held</string>
+    <plurals name="grafico_descricao">
+        <item quantity="one">Chart with %1$d record. Invested %2$s and value %3$s.</item>
+        <item quantity="other">Chart with %1$d records. In the last one, invested %2$s and value %3$s.</item>
+    </plurals>
+    <!-- Templates to join texts on screen (instead of concatenating them in Java code) -->
+    <string name="nome_e_percentagem">%1$s (%2$s)</string>
+    <string name="aviso_e_ligacao">%1$s %2$s</string>
+    <string name="data_e_tipo">%1$s · %2$s</string>
+    <string name="novo_registo_botao">New record</string>
+    <string name="editar_registo">Edit record</string>
+    <string name="tocar_para_editar">Use \"Edit\" to correct a record; the returns are worked out again.</string>
+    <string name="campo_capital">Capital actually invested up to this date (€)</string>
+    <string name="valores_na_data">How much you held in each type on that date (filled in from \"My values\")</string>
+    <string name="aportes_auto">Contributions and withdrawals in the period, optional: if empty they are worked out from the difference in capital invested between records.</string>
+    <string name="registo_linha_valor">Value %1$s · invested %2$s</string>
+    <string name="registo_linha_valor_sem">Value %1$s · capital invested not entered</string>
+    <string name="registo_linha_ganho">Gain %1$s (%2$s)</string>
+    <string name="registo_linha_rent">Period %1$s · cumulative %2$s</string>
+    <string name="rent_acumulada">Cumulative return</string>
+    <string name="rent_ultimo">Last period</string>
+    <string name="desde">Since %1$s</string>
+    <string name="ate">Until %1$s</string>
+    <string name="sem_registos">No records</string>
+    <string name="escolher_data">Choose date</string>
+    <string name="data_x">Date: %1$s</string>
+    <string name="tipo_registo">Record type</string>
+    <string name="aportes_opcional">Contributions in the period (€), optional</string>
+    <string name="registos">Records</string>
+    <string name="remover">Remove</string>
+    <string name="desc_remover_registo">Remove the record of %1$s</string>
+    <string name="confirmar_remover_registo">Remove the record of %1$s?</string>
+    <string name="tipo_inicio">Start</string>
+    <string name="tipo_31dez">31 December</string>
+    <string name="tipo_aniversario">Anniversary</string>
+
+    <!-- Dados -->
+    <string name="dados_titulo">Data</string>
+    <string name="dados_ajuda">Everything is stored on this device, with no internet and no account. To have the same data on your phone and on another device, export a file on one and import it on the other.</string>
+    <string name="copia_seguranca">Backup</string>
+    <string name="neste_aparelho">On this device · months: %1$d · return records: %2$d.</string>
+    <string name="exportar">Export file</string>
+    <string name="exportar_ajuda">Choose where to save it (for example Google Drive). Keep a copy from time to time: if you uninstall the app or clear the device data, the data is lost.</string>
+    <string name="importar_titulo">Import</string>
+    <string name="importar_pergunta">What should be done with the data on this device?</string>
+    <string name="modo_juntar">Merge: for each month, record and setting, the most recent one is kept. Use it to sync two devices.</string>
+    <string name="modo_substituir">Replace everything: deletes what is here and keeps only what is in the file. Use it to restore a copy or change phone.</string>
+    <string name="importar_ficheiro">Import file…</string>
+    <string name="confirmar_substituir">This replaces ALL the data on this device with the file\'s data. Continue?</string>
+    <string name="protocolo_titulo">Protocol parameters</string>
+    <string name="protocolo_exemplo">You are using example values (asset types, age matrix, ETF split). You can change them in \"My values\" > Manage asset types, or import a .json file with only what you want to change.</string>
+    <string name="protocolo_pessoal">You are using your own parameters (stored only on this device). You can change them in \"My values\" > Manage asset types, or import another .json file.</string>
+    <string name="importar_parametros">Import parameters…</string>
+    <string name="repor_parametros">Restore example values</string>
+    <string name="confirmar_repor">Go back to the protocol\'s example values? The asset types and stages you created are deleted.</string>
+    <string name="outras_opcoes">Other options</string>
+    <string name="carregar_exemplo">Load sample data</string>
+    <string name="confirmar_exemplo">Load fictional data? It replaces the current data on this device.</string>
+    <string name="apagar_tudo">Delete all data</string>
+    <string name="confirmar_apagar">Delete ALL the data on this device? This cannot be undone (export a backup first).</string>
+
+    <string name="msg_exportado">Backup saved.</string>
+    <string name="msg_juntado">Data merged: for each month the most recent record was kept.</string>
+    <string name="msg_substituido">Data replaced with the file\'s data.</string>
+    <string name="msg_protocolo_guardado">Protocol parameters saved on this device.</string>
+    <string name="msg_protocolo_reposto">Parameters restored.</string>
+    <string name="msg_exemplo">Sample data loaded.</string>
+    <string name="msg_apagado">Data deleted.</string>
+    <string name="msg_erro_ficheiro">The file could not be read or written.</string>
+    <!-- Nomes dos tipos de ativo, das linhas da divisão e das zonas de dívida -->
+    <string name="pilar_etfs">Core ETFs</string>
+    <string name="pilar_acoes">Individual stocks</string>
+    <string name="pilar_cripto">Crypto</string>
+    <string name="pilar_terras">Land / REITs</string>
+    <string name="pilar_reserva">Reserve / cash</string>
+    <string name="pilar_renda_fixa">Fixed income</string>
+    <string name="linha_despesas">Needs</string>
+    <string name="linha_desejos">Wants</string>
+    <string name="linha_fundo">Emergency fund</string>
+    <string name="linha_investimento">Invest</string>
+    <string name="linha_amortizacao">Pay down debt</string>
+    <string name="zona_verde">green</string>
+    <string name="zona_amarela">yellow</string>
+    <string name="zona_laranja">orange</string>
+    <string name="zona_vermelha">red</string>
+    <string name="zona_emergencia">emergency</string>
+
+    <!-- Avisos do plano -->
+    <string name="aviso_definir_valores">Enter your fixed monthly expenses and your emergency fund in \"My values\" for the plan to be exact. Until then I assume a 4-month fund.</string>
+    <string name="aviso_sem_valores">You have not entered how much you hold in each asset type yet. Fill it in under \"My values\"; until then the contribution is split according to the targets.</string>
+    <string name="aviso_sem_investimento">This month the protocol does not call for investing (emergency fund or debt come first).</string>
+    <string name="aviso_matriz_soma">The matrix for stage %1$s adds up to %2$s%% instead of 100%%. Check the protocol parameters.</string>
+
+    <!-- Erros de regras e de ficheiros -->
+    <string name="erro_guardar">Could not save: %1$s</string>
+    <string name="erro_zona_desconhecida">Unknown debt zone: %1$s</string>
+    <string name="erro_fase_desconhecida">Unknown age stage: %1$s</string>
+    <string name="erro_zona_invalida">Invalid debt zone.</string>
+    <string name="erro_fase_invalida">Invalid age stage.</string>
+    <string name="erro_tipo_ativo">Unknown asset type: %1$s.</string>
+    <string name="erro_valores_negativos">Values must be numbers equal to or greater than zero.</string>
+    <string name="erro_pesos_pie" formatted="false">The pie_core weights must add up to 100%.</string>
+    <string name="erro_matriz_invalida">Invalid matrix in stage %1$s (%2$s).</string>
+    <string name="erro_mes_investido_receita">This month is already marked as invested. Undo it first to change the income.</string>
+    <string name="erro_mes_investido_refazer">This month is already marked as invested. Undo it first if you want to redo it.</string>
+    <string name="erro_mes_nao_investido">This month has not been marked as invested yet.</string>
+    <string name="erro_data_invalida">Enter a valid date.</string>
+    <string name="erro_tipo_registo">Invalid record type.</string>
+    <string name="erro_capital_invalido">The capital invested must be a number equal to or greater than zero.</string>
+    <string name="erro_registo_inexistente">That record no longer exists.</string>
+    <string name="erro_registo_duplicado">There is already a record on that date.</string>
+    <string name="erro_receita_invalida">The income must be a number equal to or greater than zero.</string>
+    <string name="erro_ficheiro_nao_copia">Invalid file: it is not a Finance Dashboard backup.</string>
+    <string name="erro_ficheiro_ilegivel">Invalid file: it is not a readable .json file.</string>
+    <string name="erro_ficheiro_formato">Invalid file: the content does not have the expected format.</string>
+    <string name="erro_ficheiro_versao">Invalid file, or from a newer version of the app. Update the app and try again.</string>
+    <string name="erro_ficheiro_sem_meses">Invalid file: the months are missing.</string>
+    <string name="erro_ficheiro_sem_registos">Invalid file: the records are missing.</string>
+    <string name="erro_ficheiro_mes">Invalid file: month \"%1$s\".</string>
+    <string name="erro_ficheiro_data">Invalid file: record date \"%1$s\".</string>
+    <!-- Menu, definições da app e partilha -->
+    <string name="menu_partilhar">Share month summary</string>
+    <string name="menu_definicoes_app">App settings</string>
+    <string name="definicoes_app_titulo">App settings</string>
+    <string name="tema_titulo">Appearance</string>
+    <string name="tema_ajuda">Choose the light theme, the dark theme or the system one.</string>
+    <string name="tema_sistema">Same as system</string>
+    <string name="tema_claro">Light</string>
+    <string name="tema_escuro">Dark</string>
+    <string name="idioma_titulo">Language</string>
+    <string name="idioma_ajuda">Choose the language of the app. The change is immediate and does not depend on the phone settings.</string>
+    <string name="idioma_sistema">Same as system</string>
+    <string name="idioma_pt">Português</string>
+    <string name="idioma_en">English</string>
+    <string name="partilhar_com">Share summary with</string>
+    <string name="partilha_titulo">Finance Dashboard · %1$s</string>
+    <string name="partilha_receita">Income: %1$s</string>
+    <string name="partilha_investir">To invest: %1$s</string>
+    <string name="partilha_destino">%1$s: %2$s</string>
+    <string name="partilha_sem_dados">There is nothing to share yet. Enter the month\'s income in \"This month\" first.</string>
+    <string name="partilha_sem_apps">No app that accepts text was found to share with.</string>
+
+    <!-- Choose month by year -->
+    <string name="ano_anterior_botao">‹ %1$d</string>
+    <string name="ano_seguinte_botao">%1$d ›</string>
+    <string name="desc_ano_anterior">Previous year</string>
+    <string name="desc_ano_seguinte">Next year</string>
+    <string name="legenda_meses">Highlighted: months with recorded income or investment. Use the arrows to change year.</string>
+    <string name="resumo_ano_dialogo">In %1$d you received %2$s and invested %3$s.</string>
+    <string name="resumo_ano_vazio">Nothing recorded in %1$d yet.</string>
+
+    <!-- I have invested, by asset type -->
+    <string name="investir_titulo">What have you already invested in %1$s?</string>
+    <string name="investir_mais_titulo">What else have you invested in %1$s?</string>
+    <string name="corrigir_investido_titulo">Correct what you invested in %1$s</string>
+    <string name="corrigir_parcial">Correct what I marked</string>
+    <string name="tipo_guardado_soma">Saved. Phase %1$s now adds up to %2$s: adjust the targets in \"Age phases and targets\".</string>
+    <string name="destino_feito">Already invested</string>
+    <string name="ja_investi_mais">I have invested more</string>
+    <string name="investido_parcial">You have marked %1$s of %2$s. Still to go: %3$s.</string>
+    <string name="investido_parcial_somado">The marked amounts were added to the totals.</string>
+    <string name="investido_parcial_nao_somado">Asset totals are not changed.</string>
+    <string name="alterar">Change</string>
+
+    <!-- Asset types and protocol settings -->
+    <string name="campo_valor">%1$s (€)</string>
+    <string name="gerir_tipos">Manage asset types</string>
+    <string name="gerir_definicoes">Manage age stages and ETF split</string>
+    <string name="protocolo_ecra_titulo">Asset types and settings</string>
+    <string name="protocolo_ecra_ajuda">Tailor the protocol to you: the asset types, the targets for each age stage and the ETF split. It is stored only on this device and goes into the backup.</string>
+    <string name="tipos_titulo">Asset types</string>
+    <string name="tipos_ajuda">Change the name and the target, create new types, hide the ones you do not use or delete any type, built-in ones included. Hidden types leave the forms and the monthly plan, but their stored value is kept. Months already invested do not change.</string>
+    <string name="tipo_detalhe">Target in stage %1$s: %2$s</string>
+    <string name="tipo_criado">created by you</string>
+    <string name="tipo_oculto">hidden</string>
+    <string name="tipo_meta_nota" formatted="false">The targets of each stage should add up to 100%. Targets for other stages are changed in \"Age stages and targets\".</string>
+    <string name="novo_tipo">New asset type</string>
+    <string name="editar_tipo">Edit asset type</string>
+    <string name="campo_nome">Name</string>
+    <string name="campo_meta_fase">Target in stage %1$s, in %%</string>
+    <string name="editar">Edit</string>
+    <string name="apagar">Delete</string>
+    <string name="desc_editar">Edit %1$s</string>
+    <string name="desc_apagar">Delete %1$s</string>
+    <string name="desc_visivel">Show %1$s</string>
+    <string name="confirmar_apagar_tipo">Delete the asset type %1$s? Its targets and stored value are deleted too; past months and records stay as they were.</string>
+    <string name="msg_apagado_tipo">Asset type deleted.</string>
+    <string name="fases_titulo">Age stages and targets</string>
+    <string name="fases_ajuda" formatted="false">Each stage says what share of the portfolio should go to each asset type and should add up to 100%. The stage in use is chosen in \"My values\".</string>
+    <string name="fase_em_uso">%1$s · in use</string>
+    <string name="fase_soma">Total: %1$s</string>
+    <string name="nova_fase">New stage</string>
+    <string name="editar_fase">Edit stage</string>
+    <string name="campo_nome_fase">Stage name (for example 60+)</string>
+    <string name="campo_meta_tipo">%1$s, in %%</string>
+    <string name="confirmar_apagar_fase">Delete stage %1$s?</string>
+    <string name="pie_titulo">ETF split</string>
+    <string name="pie_ajuda" formatted="false">How the amount to invest in ETFs is split across the funds in your portfolio. The weights must add up to 100%.</string>
+    <string name="pie_vazio">No funds: the ETF amount is not split.</string>
+    <string name="editar_pie">Edit split</string>
+    <string name="campo_fundo">Fund</string>
+    <string name="campo_peso" formatted="false">Weight (%)</string>
+    <string name="adicionar_fundo">Add fund</string>
+
+    <!-- Records -->
+    <string name="levantamentos_opcional">Withdrawals in the period (€), optional</string>
+    <string name="desc_editar_registo">Edit record of %1$s</string>
+
+    <!-- Protocol editor errors -->
+    <string name="erro_nome_vazio">Enter a name.</string>
+    <string name="erro_nome_repetido">\"%1$s\" already exists.</string>
+    <string name="erro_meta_invalida">Targets must be between 0 and 100.</string>
+    <string name="erro_fase_em_uso">Stage %1$s is in use. Choose another stage in \"My values\" before deleting it.</string>
+    <string name="erro_sem_fases">There must be at least one age stage.</string>
+    <string name="erro_sem_tipos">There must be at least one asset type.</string>
+
+    <!-- Sorting (many years of use) -->
+    <string name="ordenar_por">Sort by</string>
+    <string name="ordem_recentes">Newest first</string>
+    <string name="ordem_antigos">Oldest first</string>
+    <string name="ordem_melhor_rentabilidade">Best return in the period</string>
+    <string name="ordem_pior_rentabilidade">Worst return in the period</string>
+    <string name="ordem_maior_ganho">Largest gain</string>
+    <string name="ordem_maior_receita">Highest income first</string>
+    <string name="ordem_maior_investimento">Most invested first</string>
+    <string name="mostrar_todos_registos">Show all records (%1$d)</string>
+    <string name="mostrar_menos_registos">Show only the first %1$d</string>
+    <string name="grafico_ultimos">The chart shows the %1$d most recent records out of %2$d.</string>
+    <string name="ano_mostrar">Show months</string>
+    <string name="ano_esconder">Hide months</string>
+    <string name="desc_mostrar_ano">Show the months of %1$d</string>
+    <string name="desc_esconder_ano">Hide the months of %1$d</string>
+
+    <!-- Sobre o projeto -->
+    <string name="sobre_titulo">About the project</string>
+    <string name="sobre_texto">Painel Financeiro, version %1$s. Mobile Device Programming project (2026/27) by Rodrigo Silva and Guilherme Caçador.</string>
+    <string name="sobre_abrir_projeto">View the project README</string>
+    <string name="sobre_ajuda_navegador">Opens the project README on GitHub, inside the app. It is the only part of the app that uses the internet.</string>
+    <string name="readme_titulo">About the project</string>
+    <string name="readme_recarregar">Reload</string>
+    <string name="readme_abrir_navegador">Open in browser</string>
+    <string name="readme_erro_titulo">No internet connection</string>
+    <string name="readme_erro_texto">The project README could not be opened. Check the connection and try again.</string>
+    <string name="readme_tentar_de_novo">Try again</string>
+    <string name="sobre_sem_navegador">There is no browser to open the link.</string>
+    <!-- 2026-12-08 - Monthly reminder (notifications) -->
+    <string name="lembrete_titulo">Monthly reminder</string>
+    <string name="lembrete_ajuda">A notification on the chosen day, at 10:00, if the month\'s income or investment is still to be recorded.</string>
+    <string name="lembrete_ativar">Remind me to record and invest</string>
+    <string name="lembrete_dia">Day of the month</string>
+    <string name="lembrete_proximo">Next reminder: %1$s, at %2$s.</string>
+    <string name="lembrete_desligado">The reminder is off.</string>
+    <string name="lembrete_testar">Send a reminder now</string>
+    <string name="lembrete_enviado">Reminder sent. Check the notification bar.</string>
+    <string name="lembrete_permissao_explicacao">Without the notification permission, the app cannot show the reminder.</string>
+    <string name="lembrete_permissao_manual">If you change your mind, turn on notifications in the app settings.</string>
+    <string name="canal_lembretes_nome">Investment reminders</string>
+    <string name="canal_lembretes_descricao">Monthly reminder to record your income and invest.</string>
+    <string name="lembrete_notificacao_titulo">Reminder for %1$s</string>
+    <string name="lembrete_sem_receita">You have not recorded this month\'s income yet. Tap to plan your investment.</string>
+    <string name="lembrete_por_investir">You received %1$s and have not marked the investment yet. Tap to see where to invest.</string>
+    <plurals name="lembrete_parcial">
+        <item quantity="one">You marked part of the investment. %1$d asset type is left.</item>
+        <item quantity="other">You marked part of the investment. %1$d asset types are left.</item>
+    </plurals>
+    <string name="lembrete_investido">This month\'s investment is fully marked.</string>
+    <string name="lembrete_acao_definicoes">Change the reminder</string>
+    <!-- quando um mês registado não tem nenhum tipo de ativo com valor -->
+    <string name="nada">nothing</string>
+    <!-- 2026-12-09 - choose the month and year in the income card -->
+    <string name="mes_e_ano_receita">Month and year of the income</string>
+    <string name="desc_sp_mes">Month</string>
+    <string name="desc_sp_ano">Year</string>
+</resources>

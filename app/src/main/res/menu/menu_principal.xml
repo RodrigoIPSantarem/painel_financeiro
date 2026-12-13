@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    menu_principal.xml: o menu dos três pontos dos ecrãs principais.
+    Inflado na BaseActivity.onCreateOptionsMenu; os cliques chegam a onOptionsItemSelected (pelo id).
+    showAsAction="never": os itens ficam sempre dentro do menu, não na barra.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/idMenuPartilhar"
+        android:title="@string/menu_partilhar"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/idMenuDefinicoesApp"
+        android:title="@string/menu_definicoes_app"
+        app:showAsAction="never" />
+</menu>

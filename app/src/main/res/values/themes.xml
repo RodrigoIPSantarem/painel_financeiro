@@ -1,17 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    themes.xml: o TEMA da app (cores e estilos de todos os ecrãs).
+    Parte do Material 3 "DayNight": muda sozinho entre claro e escuro conforme o modo escolhido
+    (Preferencias.aplicarTema). As cores vêm de colors.xml (claro) e values-night/colors.xml (escuro).
+    NoActionBar: a barra de topo é a nossa Toolbar (barra_topo.xml).
+-->
 <resources>
-    <style name="Theme.Painel" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.Painel" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primaria</item>
-        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorOnPrimary">@color/sobre_primaria</item>
         <item name="colorPrimaryContainer">@color/menta</item>
         <item name="colorOnPrimaryContainer">@color/tinta</item>
-        <item name="colorSurface">@android:color/white</item>
+        <item name="colorSurface">@color/superficie</item>
         <item name="colorOnSurface">@color/tinta</item>
         <item name="colorOutline">@color/linha</item>
+        <!-- Botões "tonal", vistos das listas de escolha, diálogos e trilhos das barras com a paleta da app
+             (sem isto o Material 3 usa o lilás de exemplo). -->
+        <item name="colorSecondary">@color/primaria</item>
+        <item name="colorOnSecondary">@color/sobre_primaria</item>
+        <item name="colorSecondaryContainer">@color/menta</item>
+        <item name="colorOnSecondaryContainer">@color/tinta</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie</item>
+        <item name="colorSurfaceContainerHighest">@color/linha</item>
         <item name="android:colorBackground">@color/fundo</item>
         <item name="android:windowBackground">@color/fundo</item>
-        <item name="android:statusBarColor">@android:color/white</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/superficie</item>
+        <item name="android:windowLightStatusBar">@bool/barra_clara</item>
     </style>
 
     <style name="Painel.Titulo" parent="TextAppearance.Material3.HeadlineMedium">
@@ -30,7 +44,7 @@
         <item name="android:fontFamily">monospace</item>
     </style>
     <style name="Painel.Cartao" parent="Widget.Material3.CardView.Outlined">
-        <item name="cardBackgroundColor">@android:color/white</item>
+        <item name="cardBackgroundColor">@color/superficie</item>
         <item name="strokeColor">@color/linha</item>
         <item name="cardCornerRadius">16dp</item>
         <item name="cardElevation">0dp</item>

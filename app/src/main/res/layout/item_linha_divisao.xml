@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_linha_divisao.xml: uma linha da divisão da receita (MainActivity.preencherDivisao).
+    Um quadrado com a cor da parte, o nome com a percentagem e o valor em euros.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -7,20 +11,20 @@
     android:paddingVertical="4dp">
 
     <View
-        android:id="@+id/cor"
+        android:id="@+id/idCor"
         android:layout_width="14dp"
         android:layout_height="14dp"
         android:layout_marginEnd="10dp" />
 
     <TextView
-        android:id="@+id/tvNome"
+        android:id="@+id/idTvNome"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:textAppearance="@style/Painel.Corpo" />
 
     <TextView
-        android:id="@+id/tvValor"
+        android:id="@+id/idTvValor"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textAppearance="@style/Painel.Valor"

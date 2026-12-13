@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    colors.xml: as cores do tema CLARO. As mesmas cores, com os mesmos nomes, estão em
+    values-night/colors.xml para o tema ESCURO: o Android escolhe o ficheiro sozinho (recursos alternativos, O5 da FUC).
+-->
 <resources>
+    <color name="superficie">#FFFFFF</color>
+    <color name="sobre_primaria">#FFFFFF</color>
     <color name="fundo">#F1F4F2</color>
     <color name="tinta">#10201A</color>
     <color name="apagado">#4F5E57</color>
@@ -13,6 +19,10 @@
     <color name="estado_abaixo">#1A4D8C</color>
     <color name="estado_acima">#8A4A08</color>
 
+    <color name="pilar_extra_1">#B5476B</color>
+    <color name="pilar_extra_2">#2E7D8C</color>
+    <color name="pilar_extra_3">#8C7A2E</color>
+    <color name="pilar_extra_4">#5C6BC0</color>
     <color name="pilar_etfs">#0B6B5D</color>
     <color name="pilar_acoes">#3D5A98</color>
     <color name="pilar_cripto">#D98324</color>

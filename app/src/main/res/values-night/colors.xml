@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    values-night/colors.xml: as cores do tema ESCURO (mesmos nomes que values/colors.xml).
+-->
+<!-- Tema escuro: só as cores que mudam; as restantes herdam de values/colors.xml -->
+<resources>
+    <color name="superficie">#1A2320</color>
+    <color name="sobre_primaria">#06231D</color>
+    <color name="fundo">#101614</color>
+    <color name="tinta">#E6EFEA</color>
+    <color name="apagado">#9FB0A8</color>
+    <color name="primaria">#4FBFA9</color>
+    <color name="menta">#1D2B26</color>
+    <color name="linha">#2B3A34</color>
+    <color name="positivo">#5BC98A</color>
+    <color name="negativo">#F0877C</color>
+    <color name="aviso_fundo">#3A2E12</color>
+    <color name="aviso_texto">#F2D9A0</color>
+    <color name="estado_abaixo">#8DB6F0</color>
+    <color name="estado_acima">#F0B57A</color>
+
+    <color name="pilar_extra_1">#E58AA6</color>
+    <color name="pilar_extra_2">#6CC3D1</color>
+    <color name="pilar_extra_3">#D1BE6C</color>
+    <color name="pilar_extra_4">#9FA8DA</color>
+    <color name="pilar_etfs">#4FBFA9</color>
+    <color name="pilar_acoes">#8FA9E0</color>
+    <color name="pilar_terras">#B58BD6</color>
+    <color name="pilar_renda_fixa">#9AAAA3</color>
+
+    <color name="div_despesas">#C7D3CD</color>
+    <color name="div_fundo">#8FA9E0</color>
+    <color name="div_investimento">#4FBFA9</color>
+    <color name="div_amortizacao">#F0877C</color>
+</resources>

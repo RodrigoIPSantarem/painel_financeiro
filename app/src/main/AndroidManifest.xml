@@ -1,17 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    AndroidManifest.xml
+    O "bilhete de identidade" da app (matéria CP3 da FUC: Manifest(s)).
+    Diz ao Android: que permissões a app usa, qual a classe Application, que ecrãs (Activity) existem,
+    qual é o ecrã de arranque, e que componentes recebem broadcasts (<receiver>).
+    Um componente que não esteja aqui não pode ser aberto: a app vai abaixo com ActivityNotFoundException.
+-->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Sem permissões: a app é 100% offline e usa o seletor de ficheiros do sistema para exportar e importar. -->
+    <!--
+        PERMISSÕES ("do not forget to assume the permission in AndroidManifest.xml", como disse o professor no PermsTel)
 
+        INTERNET: só para o "Sobre o projeto" mostrar o README do GitHub (NavegadorActivity).
+        É uma permissão "normal": é dada na instalação, sem perguntar nada ao utilizador.
+        Tudo o resto funciona sem rede; exportar e importar usa o seletor de ficheiros do sistema.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+        POST_NOTIFICATIONS (2026-12-08): mostrar o lembrete mensal.
+        No Android 13 ou superior é uma permissão "perigosa", como o CALL_PHONE do PermsTel:
+        tem de estar aqui E de ser pedida em tempo de execução (requestPermissions, nas Definições).
+        Em versões anteriores do Android é ignorada.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+        RECEIVE_BOOT_COMPLETED (2026-12-08): saber quando o telemóvel acabou de arrancar,
+        para voltar a marcar o alarme do lembrete (os alarmes perdem-se ao desligar). Permissão "normal".
+    -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+        android:name=".PainelApp": a nossa classe Application, criada antes de tudo o resto.
+        allowBackup + regras em res/xml: o Android pode copiar os dados para a conta Google do utilizador.
+        localeConfig: diz ao Android 13+ que a app existe em português e inglês (escolha de idioma por app).
+    -->
     <application
         android:name=".PainelApp"
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.Painel">
 
+        <!-- Guarda o idioma escolhido na app em versões do Android anteriores à 13 (ver Preferencias.definirIdioma). -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+
+        <!--
+            ECRÃS: cada ecrã é uma Activity; navegam entre si com Intents (ver BaseActivity.irPara).
+            exported="false": outras apps não os podem abrir; só a MainActivity é "true",
+            porque é o launcher do telemóvel que a abre (intent-filter MAIN + LAUNCHER).
+            parentActivityName: para onde leva a seta de voltar da barra de topo.
+            windowSoftInputMode="adjustResize": o ecrã encolhe quando aparece o teclado.
+        -->
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
@@ -21,6 +74,78 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.HistoricoActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.RentabilidadeActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.ValoresActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.DadosActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.RegistoActivity"
+            android:exported="false"
+            android:label="@string/novo_registo_botao"
+            android:parentActivityName=".ui.RentabilidadeActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.ProtocoloActivity"
+            android:exported="false"
+            android:label="@string/protocolo_ecra_titulo"
+            android:parentActivityName=".ui.ValoresActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.DefinicoesActivity"
+            android:exported="false"
+            android:label="@string/definicoes_app_titulo"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- o navegador interno, como o MyBrowser do professor (projeto A261130_async) -->
+        <activity
+            android:name=".ui.NavegadorActivity"
+            android:exported="false"
+            android:label="@string/readme_titulo"
+            android:parentActivityName=".ui.DefinicoesActivity" />
+
+        <!--
+            RECETORES DE BROADCASTS (2026-12-08, matéria não dada nas aulas)
+
+            LembreteRecetor: recebe o alarme do lembrete mensal (enviado pelo AlarmManager através do
+            nosso PendingIntent). exported="false": nenhuma outra app lhe pode enviar Intents.
+        -->
+        <receiver
+            android:name=".lembrete.LembreteRecetor"
+            android:exported="false" />
+
+        <!--
+            ArranqueRecetor: o sistema avisa quando o telemóvel acabou de arrancar (BOOT_COMPLETED)
+            ou quando a app foi atualizada (MY_PACKAGE_REPLACED). O <intent-filter> diz que ações quer ouvir.
+            exported="true" porque quem envia é o sistema, com um Intent implícito.
+        -->
+        <receiver
+            android:name=".lembrete.ArranqueRecetor"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

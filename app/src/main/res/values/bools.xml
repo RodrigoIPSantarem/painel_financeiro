@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Barra de estado com ícones escuros (tema claro) ou claros (tema escuro) -->
+    <bool name="barra_clara">true</bool>
+</resources>

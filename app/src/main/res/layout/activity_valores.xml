@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_valores.xml (ValoresActivity, "Os meus valores")
+    barra de topo + conteudo_valores.xml (formulário) + barra de navegação, com <include>.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <include layout="@layout/barra_topo" />
+
+    <include layout="@layout/barra_navegacao" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <include layout="@layout/conteudo_valores" />
+    </FrameLayout>
+</LinearLayout>
